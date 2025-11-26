@@ -280,3 +280,37 @@ const LiveMode: React.FC = () => {
         {error && (
             <div className="flex items-center gap-2 text-red-400 text-sm bg-red-900/20 px-4 py-2 rounded-lg border border-red-900/50">
                 <AlertCircle size={16} />
+                <span>{error}</span>
+            </div>
+        )}
+      </div>
+
+      {/* Messages Area */}
+      <div className="flex-grow overflow-y-auto p-6 space-y-4 custom-scrollbar">
+        {messages.length === 0 && !isConnected && (
+            <div className="h-full flex flex-col items-center justify-center text-slate-500 opacity-50">
+                <p>Start a conversation to see transcription here</p>
+            </div>
+        )}
+        
+        {messages.map((msg) => (
+            <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div className={`max-w-[80%] p-4 rounded-2xl shadow-sm ${
+                    msg.role === 'user' 
+                    ? 'bg-blue-600 text-white rounded-br-none' 
+                    : 'bg-slate-700 text-slate-200 rounded-bl-none'
+                }`}>
+                    <p className="text-sm leading-relaxed">{msg.text}</p>
+                    <span className="text-[10px] opacity-50 mt-2 block">
+                        {msg.timestamp.toLocaleTimeString()}
+                    </span>
+                </div>
+            </div>
+        ))}
+        <div ref={messagesEndRef} />
+      </div>
+    </div>
+  );
+};
+
+export default LiveMode;
