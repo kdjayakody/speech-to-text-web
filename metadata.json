@@ -1,0 +1,8 @@
+{
+  "name": "Gemini Sinhala/English Transcriber",
+  "description": "A powerful, real-time audio/video transcription and conversation app supporting Sinhala and English using Gemini 2.5 Flash.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
