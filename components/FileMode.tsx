@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { GoogleGenAI } from '@google/genai';
-import { Upload, FileAudio, FileVideo, Loader2, CheckCircle2 } from 'lucide-react';
+import { Upload, Loader2, CheckCircle2 } from 'lucide-react';
+import { getApiKey } from '../utils/apiKey';
 
 const FileMode: React.FC = () => {
   const [transcription, setTranscription] = useState<string>('');
@@ -18,8 +19,8 @@ const FileMode: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const apiKey = process.env.API_KEY;
-      if (!apiKey) throw new Error("API Key missing");
+      const apiKey = getApiKey();
+      if (!apiKey) throw new Error("API key missing. Paste your Gemini API key above, or set GEMINI_API_KEY for local development.");
 
       // Validate file size (Client-side limit mostly for browser memory)
       if (file.size > 20 * 1024 * 1024) {
