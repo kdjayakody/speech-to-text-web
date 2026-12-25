@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { AppMode } from './types';
 import LiveMode from './components/LiveMode';
 import FileMode from './components/FileMode';
+import ApiKeyPanel from './components/ApiKeyPanel';
 import { Mic2, FileAudio, Sparkles } from 'lucide-react';
 
 const App: React.FC = () => {
   const [mode, setMode] = useState<AppMode>(AppMode.LIVE);
+  const [apiKeyVersion, setApiKeyVersion] = useState(0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-[#0f172a] to-[#0b1120] text-slate-200 p-4 md:p-8">
@@ -22,6 +24,8 @@ const App: React.FC = () => {
           </div>
         </div>
       </header>
+
+      <ApiKeyPanel onChange={() => setApiKeyVersion((version) => version + 1)} />
 
       {/* Main Card */}
       <main className="max-w-4xl mx-auto bg-slate-800/50 backdrop-blur-xl border border-white/5 rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[75vh]">
@@ -54,7 +58,7 @@ const App: React.FC = () => {
 
         {/* Content Area */}
         <div className="flex-grow p-4 md:p-6 overflow-hidden">
-          {mode === AppMode.LIVE ? <LiveMode /> : <FileMode />}
+          {mode === AppMode.LIVE ? <LiveMode key={apiKeyVersion} /> : <FileMode key={apiKeyVersion} />}
         </div>
         
       </main>

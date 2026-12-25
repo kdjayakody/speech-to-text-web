@@ -3,7 +3,8 @@ import { GoogleGenAI, LiveServerMessage, Modality } from '@google/genai';
 import { createBlob, decode, decodeAudioData, downsampleTo16000 } from '../utils/audio';
 import { TranscriptionMessage } from '../types';
 import Visualizer from './Visualizer';
-import { Play, Mic, MicOff, AlertCircle } from 'lucide-react';
+import { Mic, MicOff, AlertCircle } from 'lucide-react';
+import { getApiKey } from '../utils/apiKey';
 
 const SYSTEM_INSTRUCTION = `You are a helpful, intelligent assistant capable of understanding and speaking both English and Sinhala fluently. 
 When the user speaks in Sinhala, respond in Sinhala. When the user speaks in English, respond in English.
@@ -65,9 +66,9 @@ const LiveMode: React.FC = () => {
   const connect = async () => {
     setError(null);
     try {
-      const apiKey = process.env.API_KEY;
+      const apiKey = getApiKey();
       if (!apiKey) {
-        throw new Error("API Key not found");
+        throw new Error("API key not found. Paste your Gemini API key above, or set GEMINI_API_KEY for local development.");
       }
 
       // Initialize Audio Contexts
@@ -246,9 +247,13 @@ const LiveMode: React.FC = () => {
     };
   }, [disconnect]);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length === 0) return;
+    const container = messagesContainerRef.current;
+    if (container) {
+      container.scrollTop = container.scrollHeight;
+    }
   }, [messages]);
 
   return (
@@ -286,7 +291,7 @@ const LiveMode: React.FC = () => {
       </div>
 
       {/* Messages Area */}
-      <div className="flex-grow overflow-y-auto p-6 space-y-4 custom-scrollbar">
+      <div ref={messagesContainerRef} className="flex-grow overflow-y-auto p-6 space-y-4 custom-scrollbar">
         {messages.length === 0 && !isConnected && (
             <div className="h-full flex flex-col items-center justify-center text-slate-500 opacity-50">
                 <p>Start a conversation to see transcription here</p>
@@ -307,7 +312,6 @@ const LiveMode: React.FC = () => {
                 </div>
             </div>
         ))}
-        <div ref={messagesEndRef} />
       </div>
     </div>
   );
